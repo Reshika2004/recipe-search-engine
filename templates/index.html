@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Recipe Search Engine{% endblock %}
+{% block content %}
+
+<form class="search-form" method="get">
+  <input type="text" name="q" placeholder="Search by recipe name (e.g. pasta)" value="{{ query }}">
+  <button class="btn" type="submit">Search</button>
+</form>
+
+<div class="filter-row">
+  <form method="get" class="filter-chip-form">
+    <input type="text" name="ingredient" placeholder="By ingredient (e.g. chicken)" value="{{ ingredient }}">
+    <button class="btn btn-ghost" type="submit">Filter</button>
+  </form>
+
+  <form method="get" class="filter-chip-form">
+    <select name="category" onchange="this.form.submit()">
+      <option value="">By category...</option>
+      {% for c in categories %}
+        <option value="{{ c }}" {{ 'selected' if category == c }}>{{ c }}</option>
+      {% endfor %}
+    </select>
+  </form>
+
+  <form method="get" class="filter-chip-form">
+    <select name="area" onchange="this.form.submit()">
+      <option value="">By cuisine...</option>
+      {% for a in areas %}
+        <option value="{{ a }}" {{ 'selected' if area == a }}>{{ a }}</option>
+      {% endfor %}
+    </select>
+  </form>
+
+  {% if query or ingredient or category or area %}
+    <a class="btn btn-ghost" href="{{ url_for('index') }}">Clear</a>
+  {% endif %}
+</div>
+
+{% if searched %}
+  {% if meals %}
+    <p class="muted">{{ meals|length }} recipe(s) found</p>
+    <div class="grid">
+      {% for m in meals %}
+        <a class="card" href="{{ url_for('recipe_detail', meal_id=m.idMeal) }}">
+          <img src="{{ m.strMealThumb }}" alt="{{ m.strMeal }}">
+          <h3>{{ m.strMeal }}</h3>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty">No recipes found. Try a different search.</p>
+  {% endif %}
+{% else %}
+  <p class="empty">Search by name, ingredient, category, or cuisine to get started — or hit "Surprise Me" for a random recipe.</p>
+{% endif %}
+
+{% endblock %}

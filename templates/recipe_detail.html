@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ meal.strMeal if meal else 'Recipe' }}{% endblock %}
+{% block content %}
+  <a class="back-link" href="{{ url_for('index') }}">&larr; Back to search</a>
+
+  {% if meal %}
+    <div class="detail">
+      <img class="detail-img" src="{{ meal.strMealThumb }}" alt="{{ meal.strMeal }}">
+      <div class="detail-body">
+        <h2>{{ meal.strMeal }}</h2>
+        <div class="tag-row">
+          {% if meal.strCategory %}<span class="tag">{{ meal.strCategory }}</span>{% endif %}
+          {% if meal.strArea %}<span class="tag">{{ meal.strArea }}</span>{% endif %}
+        </div>
+
+        <h3>Ingredients</h3>
+        <ul class="ingredient-list">
+          {% for ing in ingredients %}<li>{{ ing }}</li>{% endfor %}
+        </ul>
+
+        <h3>Instructions</h3>
+        <p class="instructions">{{ meal.strInstructions }}</p>
+
+        {% if meal.strYoutube %}
+          <p><a class="btn" href="{{ meal.strYoutube }}" target="_blank" rel="noopener">▶ Watch on YouTube</a></p>
+        {% endif %}
+      </div>
+    </div>
+  {% else %}
+    <p class="empty">Recipe not found.</p>
+  {% endif %}
+{% endblock %}
